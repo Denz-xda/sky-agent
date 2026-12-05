@@ -203,7 +203,7 @@ class MainActivity : ComponentActivity() {
         else -> Slot7Activity::class.java
     }
 
-    private fun setAutoRefresh(enabled: Boolean) {
+    private fun updateAutoRefresh(enabled: Boolean) {
         autoRefresh = enabled
         ProfileStore.setAutoRefreshEnabled(this, enabled)
         if (enabled) {
@@ -252,7 +252,7 @@ class MainActivity : ComponentActivity() {
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        Switch(checked = autoRefresh, onCheckedChange = { setAutoRefresh(it) })
+                        Switch(checked = autoRefresh, onCheckedChange = { updateAutoRefresh(it) })
                     }
                 }
                 LazyColumn(
